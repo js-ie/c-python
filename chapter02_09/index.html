@@ -1,0 +1,2307 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python과 C언어, 두 언어를 모두 섭렵하는 프로그래밍 입문서로, 기초 개념부터 심화 주제까지 체계적으로 다루며 문제 해결 경험을 통해 실력을 쌓는다.">
+      
+      
+        <meta name="author" content="Kim Dongwoo (EduFlow)">
+      
+      
+      
+        <link rel="prev" href="../chapter02_08/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>연결리스트 - C & Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="C &amp; Python" class="md-header__button md-logo" aria-label="C & Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C & Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              연결리스트
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="공유" aria-label="공유" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter00_01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 0 - 프로그래밍 기초
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter01_01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - Python
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter02_01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - C언어
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="C &amp; Python" class="md-nav__button md-logo" aria-label="C & Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C & Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0 - 프로그래밍 기초
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 0 - 프로그래밍 기초
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로그래밍이란 무엇인가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python과 C언어, 무엇이 다른가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00_03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    개발 환경 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수와 자료형
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력과 출력
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반복문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리스트와 딕셔너리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    객체지향 프로그래밍 (OOP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - C언어
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - C언어
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수와 자료형
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력과 출력
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반복문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    배열
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    포인터
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구조체
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연결리스트
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연결리스트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 차시의 핵심 주제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 이 차시의 핵심 주제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 노드와 연결리스트 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 단계별 연결리스트 구현
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 배열 vs 연결리스트 토론
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 메모리 안전과 디버깅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 수업 흐름
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⏱️ 수업 흐름">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1단계: 개념 탐구 — 연결리스트가 뭐길래? (40분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2단계: 기초 실습 — 노드를 만들고 연결하기 (50분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3단계: 심화 실습 — 삽입·삭제·탐색 연산 구현 (60분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4단계: 에러 경험과 디버깅 (40분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5단계: 저지 문제 도전 및 성찰 (50분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚂 핵심 개념 1: 연결리스트란 무엇인가?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚂 핵심 개념 1: 연결리스트란 무엇인가?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기차 칸 비유로 시작하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배열과 연결리스트, 무엇이 다를까?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        왜 연결리스트를 배워야 할까?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 핵심 개념 2: 노드(Node) — 구조체와 포인터의 만남
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 핵심 개념 2: 노드(Node) — 구조체와 포인터의 만남">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자기 참조 구조체란?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        노드 구조체 정의하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typedef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        typedef로 더 편하게
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        노드의 메모리 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-malloc-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ 핵심 개념 3: 동적 메모리 할당 — malloc()과 free()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏗️ 핵심 개념 3: 동적 메모리 할당 — malloc()과 free()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        왜 동적 메모리 할당이 필요한가?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#malloc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        malloc() 사용법
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        free() — 다 쓴 메모리 반납하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 차시의 핵심 주제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 이 차시의 핵심 주제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 노드와 연결리스트 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 단계별 연결리스트 구현
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#vs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        💬 배열 vs 연결리스트 토론
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 메모리 안전과 디버깅
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 수업 흐름
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⏱️ 수업 흐름">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1단계: 개념 탐구 — 연결리스트가 뭐길래? (40분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2단계: 기초 실습 — 노드를 만들고 연결하기 (50분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-60" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3단계: 심화 실습 — 삽입·삭제·탐색 연산 구현 (60분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-40" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4단계: 에러 경험과 디버깅 (40분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-50" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5단계: 저지 문제 도전 및 성찰 (50분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚂 핵심 개념 1: 연결리스트란 무엇인가?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🚂 핵심 개념 1: 연결리스트란 무엇인가?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        기차 칸 비유로 시작하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배열과 연결리스트, 무엇이 다를까?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        왜 연결리스트를 배워야 할까?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-node" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 핵심 개념 2: 노드(Node) — 구조체와 포인터의 만남
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🔗 핵심 개념 2: 노드(Node) — 구조체와 포인터의 만남">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자기 참조 구조체란?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        노드 구조체 정의하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typedef" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        typedef로 더 편하게
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        노드의 메모리 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-malloc-free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🏗️ 핵심 개념 3: 동적 메모리 할당 — malloc()과 free()
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🏗️ 핵심 개념 3: 동적 메모리 할당 — malloc()과 free()">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        왜 동적 메모리 할당이 필요한가?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#malloc" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        malloc() 사용법
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#free" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        free() — 다 쓴 메모리 반납하기
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../chapter02_01/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part 2 - C언어
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">연결리스트<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<div class="lesson-banner">
+<p><strong>⏰ 4시간</strong> · 노드(Node) · 포인터 연결 · 동적 메모리 할당 · 삽입/삭제 연산 · <strong>난이도</strong> ●●●●○</p>
+<p><strong>학습목표</strong>: 연결리스트의 개념과 배열과의 차이를 설명할 수 있다, 구조체와 포인터를 이용하여 단일 연결리스트의 삽입·삭제·탐색 연산을 구현할 수 있다</p>
+<blockquote>
+<p><strong>오늘의 질문</strong>: "기차 칸을 중간에 끼워 넣거나 빼려면 어떻게 해야 할까요? 만약 데이터를 저장하는 방식이 기차처럼 생겼다면, 배열보다 어떤 점이 좋을까요?"</p>
+</blockquote>
+</div>
+<hr />
+<h2 id="_2">🎯 이 차시의 핵심 주제<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="cards-grid">
+<div class="card card-orange">
+<h3 id="_3">🧠 노드와 연결리스트 구조<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>구조체와 포인터를 결합하여 "데이터 + 다음 주소"를 하나의 단위로 묶는 노드를 이해합니다</p>
+</div>
+<div class="card card-blue">
+<h3 id="_4">🔧 단계별 연결리스트 구현<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>노드 생성 → 연결 → 삽입 → 삭제 → 탐색까지, 한 줄씩 함께 코딩하며 완성합니다</p>
+</div>
+<div class="card card-green">
+<h3 id="vs">💬 배열 vs 연결리스트 토론<a class="headerlink" href="#vs" title="Permanent link">&para;</a></h3>
+<p>어떤 상황에서 배열이 유리하고, 어떤 상황에서 연결리스트가 유리한지 함께 생각해봅니다</p>
+</div>
+<div class="card card-red">
+<h3 id="_5">📝 메모리 안전과 디버깅<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>메모리 누수, 댕글링 포인터 등 실전 에러를 직접 만나고 해결하는 경험을 쌓습니다</p>
+</div>
+</div>
+<hr />
+<h2 id="_6">⏱️ 수업 흐름<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<div class="steps">
+<div class="step">
+<h4 id="1-40">1단계: 개념 탐구 — 연결리스트가 뭐길래? (40분)<a class="headerlink" href="#1-40" title="Permanent link">&para;</a></h4>
+<p>기차 칸 비유로 연결리스트의 핵심 아이디어를 잡습니다. 배열과의 차이를 표로 비교하고, "왜 연결리스트가 필요한지" 직관적으로 이해합니다. 노드 구조체의 정의 방법과 자기 참조 구조체 개념을 학습합니다.</p>
+</div>
+<div class="step">
+<h4 id="2-50">2단계: 기초 실습 — 노드를 만들고 연결하기 (50분)<a class="headerlink" href="#2-50" title="Permanent link">&para;</a></h4>
+<p>malloc()으로 노드를 동적 생성하고, 포인터로 노드끼리 연결하는 코드를 v1부터 v3까지 점진적으로 작성합니다. 전체 리스트를 순회하며 출력하는 함수를 완성합니다.</p>
+</div>
+<div class="step">
+<h4 id="3-60">3단계: 심화 실습 — 삽입·삭제·탐색 연산 구현 (60분)<a class="headerlink" href="#3-60" title="Permanent link">&para;</a></h4>
+<p>앞쪽 삽입, 뒤쪽 삽입, 중간 삽입 함수를 단계별로 구현합니다. 삭제 연산에서는 이전 노드 추적의 중요성을 배우고, 탐색 함수로 특정 값을 찾는 로직을 완성합니다.</p>
+</div>
+<div class="step">
+<h4 id="4-40">4단계: 에러 경험과 디버깅 (40분)<a class="headerlink" href="#4-40" title="Permanent link">&para;</a></h4>
+<p>의도적으로 free()를 빠뜨린 코드, 댕글링 포인터가 발생하는 코드를 실행하며 문제를 진단합니다. 메모리 안전한 코드를 작성하는 습관을 체화합니다.</p>
+</div>
+<div class="step">
+<h4 id="5-50">5단계: 저지 문제 도전 및 성찰 (50분)<a class="headerlink" href="#5-50" title="Permanent link">&para;</a></h4>
+<p>연결리스트를 활용한 컴퓨팅 사고력 문제에 도전합니다. 배운 내용을 종합 정리하고, 형성 평가와 성찰 활동으로 마무리합니다.</p>
+</div>
+</div>
+<hr />
+<h2 id="_7">📚 핵심 개념<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h3 id="1">🚂 핵심 개념 1: 연결리스트란 무엇인가?<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h4 id="_8">기차 칸 비유로 시작하기<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>여러분, 기차를 떠올려 보세요. 기차는 여러 칸이 연결되어 있습니다. 각 칸에는 승객(데이터)이 타고 있고, 칸과 칸 사이에는 <strong>연결고리</strong>가 있어서 다음 칸으로 이동할 수 있습니다.</p>
+<p>연결리스트(Linked List)는 정확히 이 기차와 같은 구조입니다.</p>
+<ul>
+<li><strong>각 칸</strong> = <strong>노드(Node)</strong>: 데이터를 담는 그릇</li>
+<li><strong>연결고리</strong> = <strong>포인터(Pointer)</strong>: 다음 노드의 주소를 가리키는 화살표</li>
+<li><strong>맨 앞 칸을 가리키는 표지판</strong> = <strong>헤드(Head)</strong>: 리스트의 시작점</li>
+</ul>
+<div class="mermaid">flowchart LR
+    HEAD["HEAD&lt;br/&gt;(시작점)"] --&gt; A["노드 1&lt;br/&gt;data: 10&lt;br/&gt;next: →"]
+    A --&gt; B["노드 2&lt;br/&gt;data: 20&lt;br/&gt;next: →"]
+    B --&gt; C["노드 3&lt;br/&gt;data: 30&lt;br/&gt;next: NULL"]</div>
+<p>위 다이어그램에서 각 노드는 <strong>데이터(data)</strong>와 <strong>다음 노드를 가리키는 포인터(next)</strong>를 가지고 있습니다. 마지막 노드의 next는 <code>NULL</code>을 가리켜서 "여기가 끝이에요"라고 알려줍니다.</p>
+<h4 id="_9">정확한 정의<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>연결리스트(Linked List)</strong>는 각 데이터 요소(노드)가 자신의 데이터와 함께 다음 노드의 메모리 주소를 저장하여, 노드들이 체인처럼 연결된 <strong>동적 자료구조</strong>입니다.</p>
+</blockquote>
+<p>핵심 특징을 정리하면 이렇습니다:</p>
+<table>
+<thead>
+<tr>
+<th>특징</th>
+<th>설명</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>동적 크기</strong></td>
+<td>미리 크기를 정할 필요 없이, 필요할 때마다 노드를 추가/삭제합니다</td>
+</tr>
+<tr>
+<td><strong>비연속 메모리</strong></td>
+<td>노드들이 메모리 여기저기 흩어져 있어도, 포인터로 연결됩니다</td>
+</tr>
+<tr>
+<td><strong>순차 접근</strong></td>
+<td>특정 위치에 가려면 처음부터 하나씩 따라가야 합니다</td>
+</tr>
+<tr>
+<td><strong>유연한 삽입/삭제</strong></td>
+<td>포인터만 바꾸면 되므로 중간 삽입/삭제가 빠릅니다</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_10">배열과 연결리스트, 무엇이 다를까?<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<p>지금까지 우리가 데이터를 저장할 때 사용했던 <strong>배열</strong>과 비교해 봅시다.</p>
+<table>
+<thead>
+<tr>
+<th>비교 항목</th>
+<th>배열(Array)</th>
+<th>연결리스트(Linked List)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>메모리 배치</strong></td>
+<td>연속된 공간에 나란히 저장</td>
+<td>흩어진 공간에 포인터로 연결</td>
+</tr>
+<tr>
+<td><strong>크기 결정 시점</strong></td>
+<td>선언할 때 크기 고정</td>
+<td>실행 중 자유롭게 늘리고 줄임</td>
+</tr>
+<tr>
+<td><strong>특정 위치 접근</strong></td>
+<td><code>arr[3]</code>처럼 바로 접근 (O(1))</td>
+<td>처음부터 3번 따라가야 함 (O(n))</td>
+</tr>
+<tr>
+<td><strong>중간 삽입/삭제</strong></td>
+<td>뒤의 요소를 모두 밀거나 당겨야 함 (O(n))</td>
+<td>포인터 2~3개만 변경 (O(1))</td>
+</tr>
+<tr>
+<td><strong>메모리 효율</strong></td>
+<td>빈 칸이 있어도 공간 차지</td>
+<td>필요한 만큼만 사용, 대신 포인터 공간 추가</td>
+</tr>
+</tbody>
+</table>
+<p>이것을 비유로 설명하면 이렇습니다:</p>
+<ul>
+<li><strong>배열</strong> = <strong>아파트 호수</strong>: 101호, 102호, 103호… 번호만 알면 바로 찾아갈 수 있지만, 중간에 새 방을 끼워 넣으려면 뒤의 방 번호를 모두 바꿔야 합니다.</li>
+<li><strong>연결리스트</strong> = <strong>보물찾기 쪽지</strong>: 첫 번째 쪽지에 "다음 쪽지는 운동장 벤치 밑에 있어"라고 적혀 있고, 그 쪽지에는 "다음은 도서관 3층 책상 위"라고 적혀 있습니다. 중간에 새 쪽지를 끼워 넣으려면 앞 쪽지의 안내만 바꾸면 됩니다.</li>
+</ul>
+<div class="mermaid">flowchart TB
+    subgraph 배열["배열 (연속 메모리)"]
+        direction LR
+        M1["주소 100&lt;br/&gt;data: 10"] --- M2["주소 104&lt;br/&gt;data: 20"] --- M3["주소 108&lt;br/&gt;data: 30"] --- M4["주소 112&lt;br/&gt;data: 40"]
+    end
+    subgraph 연결리스트["연결리스트 (비연속 메모리)"]
+        direction LR
+        N1["주소 200&lt;br/&gt;data: 10"] --&gt; N2["주소 500&lt;br/&gt;data: 20"] --&gt; N3["주소 300&lt;br/&gt;data: 30"] --&gt; N4["주소 800&lt;br/&gt;data: 40"]
+    end</div>
+<p>배열은 주소가 100, 104, 108, 112처럼 순서대로 나란히 있지만, 연결리스트는 200, 500, 300, 800처럼 <strong>메모리 여기저기에 흩어져</strong> 있어도 포인터로 순서를 유지할 수 있습니다.</p>
+<h4 id="_11">왜 연결리스트를 배워야 할까?<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
+<p>"배열만 있으면 되는 거 아닌가요?" 이런 생각이 들 수 있습니다. 하지만 현실에서는 <strong>데이터의 개수를 미리 알 수 없는 경우</strong>가 훨씬 많습니다.</p>
+<ul>
+<li>채팅 앱에서 메시지가 계속 추가되는 상황</li>
+<li>음악 플레이리스트에서 곡을 중간에 삽입/삭제하는 상황</li>
+<li>웹 브라우저의 뒤로 가기/앞으로 가기 기록</li>
+</ul>
+<p>이런 상황에서 배열을 쓰면 "크기가 부족하면 새 배열을 만들어서 전부 복사"하는 비효율이 발생합니다. 연결리스트는 이 문제를 우아하게 해결합니다.</p>
+<div class="admonition tip">
+<p class="admonition-title">연결리스트는 자료구조의 출발점입니다</p>
+<p>스택, 큐, 트리, 그래프 등 컴퓨터공학에서 다루는 거의 모든 고급 자료구조가 연결리스트를 기반으로 합니다. 오늘 배우는 내용이 탄탄하면, 앞으로 어떤 자료구조든 이해하기 수월해집니다!</p>
+</div>
+<hr />
+<h3 id="2-node">🔗 핵심 개념 2: 노드(Node) — 구조체와 포인터의 만남<a class="headerlink" href="#2-node" title="Permanent link">&para;</a></h3>
+<h4 id="_12">자기 참조 구조체란?<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<p>연결리스트의 노드는 "데이터"와 "다음 노드의 주소"를 함께 담아야 합니다. C 언어에서 이것을 표현하려면 <strong>구조체(struct)</strong> 안에 <strong>자기 자신을 가리키는 포인터</strong>를 넣어야 합니다.</p>
+<p>이것을 <strong>자기 참조 구조체(Self-Referential Structure)</strong>라고 합니다.</p>
+<blockquote>
+<p>"나 자신과 같은 타입의 포인터를 멤버로 가지는 구조체"</p>
+</blockquote>
+<p>처음에는 "구조체 안에 자기 자신이 들어간다고?" 하고 헷갈릴 수 있습니다. 하지만 핵심은 이겁니다: <strong>자기 자신 전체가 들어가는 게 아니라, 자기 자신을 가리키는 "주소(포인터)"만 들어갑니다.</strong></p>
+<p>명함에 비유하면 이렇습니다:
+- 명함에는 <strong>내 이름(데이터)</strong>이 적혀 있고
+- 명함 뒷면에는 <strong>"다음으로 연락할 사람의 전화번호(포인터)"</strong>가 적혀 있습니다
+- 전화번호만 적혀 있지, 그 사람 자체가 명함 안에 들어있는 건 아닙니다!</p>
+<h4 id="_13">노드 구조체 정의하기<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<p>자, 이제 코드로 만들어 봅시다.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span><span class="c1">  // malloc, free를 쓰기 위해 필요합니다</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="c1">// 연결리스트의 노드를 정의하는 구조체</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">;</span><span class="w">              </span><span class="c1">// &lt;- 여기가 [데이터 필드]: 실제 저장할 값</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="o">*</span><span class="w"> </span><span class="n">next</span><span class="p">;</span><span class="w">     </span><span class="c1">// &lt;- 여기가 [포인터 필드]: 다음 노드의 주소를 저장</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">};</span>
+</span></code></pre></div>
+<p>위 코드를 한 줄씩 살펴봅시다:</p>
+<ul>
+<li><strong>4번째 줄</strong> <code>struct Node {</code> — "Node라는 이름의 구조체를 만들겠다"는 선언입니다.</li>
+<li><strong>5번째 줄</strong> <code>int data;</code> — 이 노드가 저장할 정수 데이터입니다. 기차 칸에 타고 있는 승객이라고 생각하세요.</li>
+<li><strong>6번째 줄</strong> <code>struct Node* next;</code> — 이것이 핵심입니다! <code>struct Node</code> 타입의 <strong>포인터</strong>입니다. 즉, "다음 Node의 메모리 주소를 저장하는 변수"입니다. 기차 칸 사이의 연결고리입니다.</li>
+</ul>
+<h4 id="typedef">typedef로 더 편하게<a class="headerlink" href="#typedef" title="Permanent link">&para;</a></h4>
+<p>매번 <code>struct Node</code>라고 쓰면 길고 번거롭습니다. <code>typedef</code>를 사용하면 짧은 이름을 붙여줄 수 있습니다.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1">// typedef를 사용하면 &#39;struct Node&#39; 대신 &#39;Node&#39;로 줄여 쓸 수 있습니다</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="k">typedef</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">data</span><span class="p">;</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">    </span><span class="k">struct</span><span class="w"> </span><span class="nc">Node</span><span class="o">*</span><span class="w"> </span><span class="n">next</span><span class="p">;</span><span class="w">  </span><span class="c1">// 구조체 내부에서는 아직 typedef가 완성 전이므로 struct Node* 사용</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="p">}</span><span class="w"> </span><span class="n">Node</span><span class="p">;</span>
+</span></code></pre></div>
+<p>위 코드의 8번째 줄 <code>} Node;</code>가 바로 "앞으로 <code>struct Node</code> 대신 <code>Node</code>라고만 써도 된다"는 의미입니다.</p>
+<div class="admonition tip">
+<p class="admonition-title">구조체 내부에서 왜 struct Node*를 쓸까?</p>
+<p><code>typedef</code>가 완성되려면 구조체 정의가 끝나야(닫는 중괄호 <code>}</code>를 만나야) 합니다. 구조체 <strong>안</strong>에서는 아직 <code>typedef</code>가 적용되기 전이므로, <code>struct Node*</code>라고 풀어서 써야 합니다. 이건 C 언어 문법의 규칙이에요!</p>
+</div>
+<h4 id="_14">노드의 메모리 구조<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
+<p>하나의 노드가 메모리에서 어떻게 생겼는지 시각화하면 이렇습니다:</p>
+<div class="svg-diagram">
+<svg viewBox="0 0 500 160" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif">
+  <!-- Node box -->
+  <rect x="50" y="30" width="400" height="100" rx="12" fill="#E3F2FD" stroke="#1565C0" stroke-width="2"/>
+  <text x="250" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1565C0">Node 구조체 (메모리 레이아웃)</text>
+
+  <!-- data field -->
+  <rect x="70" y="50" width="160" height="60" rx="8" fill="#BBDEFB" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="150" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#0D47A1">data</text>
+  <text x="150" y="98" text-anchor="middle" font-size="12" fill="#333">int (4바이트)</text>
+
+  <!-- next field -->
+  <rect x="270" y="50" width="160" height="60" rx="8" fill="#C8E6C9" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="350" y="75" text-anchor="middle" font-size="13" font-weight="bold" fill="#1B5E20">next</text>
+  <text x="350" y="98" text-anchor="middle" font-size="12" fill="#333">Node* (4/8바이트)</text>
+
+  <!-- Arrow from next -->
+  <line x1="430" y1="80" x2="480" y2="80" stroke="#2E7D32" stroke-width="2" marker-end="url(#arrowGreen)"/>
+  <text x="487" y="84" font-size="11" fill="#2E7D32">다음 노드로</text>
+
+  <defs>
+    <marker id="arrowGreen" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#2E7D32"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<p>파란색 영역이 <strong>데이터 필드</strong>, 초록색 영역이 <strong>포인터 필드</strong>입니다. 포인터 필드의 화살표가 다음 노드를 가리키는 것이지요.</p>
+<hr />
+<h3 id="3-malloc-free">🏗️ 핵심 개념 3: 동적 메모리 할당 — malloc()과 free()<a class="headerlink" href="#3-malloc-free" title="Permanent link">&para;</a></h3>
+<h4 id="_15">왜 동적 메모리 할당이 필요한가?<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<p>배열을 선언할 때 <code>int arr[10];</code>처럼 크기를 미리 정해야 했던 것, 기억나시나요? 이것은 <strong>정적 메모리 할당</strong>입니다. 프로그램이 시작되기 전에 이미 메모리 크기가 결정됩니다.</p>
+<p>하지만 연결리스트에서는 "사용자가 데이터를 추가할 때마다 노드를 하나씩 만들어야" 합니다. 몇 개가 필요할지 미리 알 수 없으므로, <strong>프로그램 실행 중에 메모리를 요청</strong>해야 합니다.</p>
+<p>이것이 바로 <strong>동적 메모리 할당(Dynamic Memory Allocation)</strong>입니다.</p>
+<table>
+<thead>
+<tr>
+<th>구분</th>
+<th>정적 할당</th>
+<th>동적 할당</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>선언 예시</strong></td>
+<td><code>int arr[10];</code></td>
+<td><code>int* p = (int*)malloc(sizeof(int) * 10);</code></td>
+</tr>
+<tr>
+<td><strong>크기 결정 시점</strong></td>
+<td>컴파일 시</td>
+<td>실행 시</td>
+</tr>
+<tr>
+<td><strong>메모리 해제</strong></td>
+<td>자동 (함수 끝나면 해제)</td>
+<td>수동 (<code>free()</code> 호출 필수)</td>
+</tr>
+<tr>
+<td><strong>저장 위치</strong></td>
+<td>스택(Stack)</td>
+<td>힙(Heap)</td>
+</tr>
+</tbody>
+</table>
+<h4 id="malloc">malloc() 사용법<a class="headerlink" href="#malloc" title="Permanent link">&para;</a></h4>
+<p><code>malloc</code>은 "memory allocation"의 줄임말로, <strong>힙(Heap) 영역</strong>에서 원하는 크기만큼 메모리를 빌려오는 함수입니다.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">// malloc의 기본 형태</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="c1">// (타입*)malloc(바이트 수)</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">Node</span><span class="o">*</span><span class="w"> </span><span class="n">newNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">Node</span><span class="o">*</span><span class="p">)</span><span class="n">malloc</span><span class="p">(</span><span class="k">sizeof</span><span class="p">(</span><span class="n">Node</span><span class="p">));</span><span class="w">  </span><span class="c1">// &lt;- 여기가 [동적 메모리 할당]</span>
+</span></code></pre></div>
+<p>위 코드를 분해하면:</p>
+<ol>
+<li><code>sizeof(Node)</code> — Node 구조체 하나의 크기를 바이트로 계산합니다 (data 4바이트 + next 4~8바이트)</li>
+<li><code>malloc(sizeof(Node))</code> — 그 크기만큼 힙에서 메모리를 빌려옵니다</li>
+<li><code>(Node*)</code> — malloc이 돌려주는 <code>void*</code>를 <code>Node*</code>로 형변환합니다</li>
+<li><code>Node* newNode</code> — 빌려온 메모리의 시작 주소를 newNode 포인터에 저장합니다</li>
+</ol>
+<p>비유하면, <strong>빈 기차 칸을 공장에서 하나 만들어서 받아온 것</strong>입니다. 아직 승객(데이터)이 타지 않았고, 다른 칸과 연결되지도 않은 상태입니다.</p>
+<h4 id="free">free() — 다 쓴 메모리 반납하기<a class="headerlink" href="#free" title="Permanent link">&para;</a></h4>
+<p>malloc으로 빌려온 메모리는 <strong>반드시 free()로 돌려줘야</strong> 합니다. 돌려주지 않으면 프로그램이 끝날 때까지 그 메모리를 아무도 쓸 수 없는 <strong>메모리 누수(Memory Leak)</strong>가 발생합니다.</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">free</span><span class="p">(</span><span class="n">newNode</span><span class="p">);</span><span class="w">     </span><span class="c1">// &lt;- 여기가 [메모리 해제]: 빌려온 메모리를 운영체제에 반납</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">newNode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">NULL</span><span class="p">;</span><span class="w">    </span><span class="c1">// &lt;- 여기가 [댕글링 포인터 방지]: 해제된 주소를 더 이상 가리키지 않도록</span>
+</span></code></pre></div>
+<p>2번째 줄 <code>newNode = NULL;</code>이 중요합니다. free() 후에 포인터가 여전히 해제된 메모리 주소를 가리키고 있으면, 나중에 그 주소에 접근할 때 예측 불가능한 오류가 발생합니다. 이것을 <strong>댕글링 포인터(Dangling Pointer)</strong>라고 합니다.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../chapter02_08/" class="md-footer__link md-footer__link--prev" aria-label="이전: 구조체">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                구조체
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Kim Dongwoo | <a href='https://eduflow-greatsong.fly.dev/'>EduFlow</a>로 제작
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+        <script src="../javascripts/mermaid-config.js"></script>
+      
+        <script src="../javascripts/scroll-progress.js"></script>
+      
+        <script src="../javascripts/eduflow-nav.js"></script>
+      
+        <script src="../javascripts/lightbox.js"></script>
+      
+    
+  </body>
+</html>

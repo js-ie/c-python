@@ -1,0 +1,2504 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Python과 C언어, 두 언어를 모두 섭렵하는 프로그래밍 입문서로, 기초 개념부터 심화 주제까지 체계적으로 다루며 문제 해결 경험을 통해 실력을 쌓는다.">
+      
+      
+        <meta name="author" content="Kim Dongwoo (EduFlow)">
+      
+      
+      
+        <link rel="prev" href="../chapter01_02/">
+      
+      
+        <link rel="next" href="../chapter01_04/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>조건문 - C & Python</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/custom.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href=".." title="C &amp; Python" class="md-header__button md-logo" aria-label="C & Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            C & Python
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              조건문
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="다크 모드로 전환"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드로 전환" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-purple"  aria-label="라이트 모드로 전환"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드로 전환" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="공유" aria-label="공유" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter00_01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 0 - 프로그래밍 기초
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../chapter01_01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 1 - Python
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../chapter02_01/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Part 2 - C언어
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="C &amp; Python" class="md-nav__button md-logo" aria-label="C & Python" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    C & Python
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 0 - 프로그래밍 기초
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 0 - 프로그래밍 기초
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    프로그래밍이란 무엇인가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python과 C언어, 무엇이 다른가
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter00_03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    개발 환경 설정
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 1 - Python
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 1 - Python
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수와 자료형
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력과 출력
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 차시의 핵심 주제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 이 차시의 핵심 주제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ifelifelse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 if·elif·else의 세계
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 비교·논리 연산자 실습
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 중첩 조건문과 실전 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 디버깅 &amp; 평가
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 수업 흐름
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⏱️ 수업 흐름">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1단계: 개념 도입 — "프로그램의 갈림길" (15분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-if-if-else-if-elif-else-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2단계: 기초 문법 실습 — if / if-else / if-elif-else (30분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3단계: 심화 — 비교·논리 연산자와 중첩 조건문 (30분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4단계: 응용 실습 — 학점 판별기 &amp; 윤년 판별기 만들기 (25분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5단계: 저지 문제 도전 &amp; 마무리 (20분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 1: 조건문이란? — 프로그램의 갈림길
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 1: 조건문이란? — 프로그램의 갈림길">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚶 일상 비유로 시작합니다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📐 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨ 첫 번째 조건문을 직접 작성해 봅시다
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-if-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 2: if-else — "아니면 이렇게 해"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 2: if-else — &#34;아니면 이렇게 해&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚶 비유를 이어갑니다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📐 if-else 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨ 코드로 확인합니다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔢 숫자로도 연습해 봅시다
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-if-elif-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 3: if-elif-else — "여러 갈림길에서 선택하기"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 3: if-elif-else — &#34;여러 갈림길에서 선택하기&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚶 세 갈래 이상의 길
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-elif-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📐 if-elif-else 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨ 학점 판별기를 점진적으로 만들어 봅시다
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 4: 비교 연산자와 논리 연산자 — 조건을 만드는 도구
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 4: 비교 연산자와 논리 연산자 — 조건을 만드는 도구">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 비교 연산자 6종
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 논리 연산자 3종
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반복문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    리스트와 딕셔너리
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter01_07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    객체지향 프로그래밍 (OOP)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Part 2 - C언어
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Part 2 - C언어
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    변수와 자료형
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    입력과 출력
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    조건문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    반복문
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    함수
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    배열
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    포인터
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    구조체
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chapter02_09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    연결리스트
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🎯 이 차시의 핵심 주제
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="🎯 이 차시의 핵심 주제">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ifelifelse" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🧠 if·elif·else의 세계
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔧 비교·논리 연산자 실습
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚀 중첩 조건문과 실전 문제
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📝 디버깅 &amp; 평가
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ⏱️ 수업 흐름
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="⏱️ 수업 흐름">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1단계: 개념 도입 — "프로그램의 갈림길" (15분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-if-if-else-if-elif-else-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2단계: 기초 문법 실습 — if / if-else / if-elif-else (30분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-30" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3단계: 심화 — 비교·논리 연산자와 중첩 조건문 (30분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-25" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4단계: 응용 실습 — 학점 판별기 &amp; 윤년 판별기 만들기 (25분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5단계: 저지 문제 도전 &amp; 마무리 (20분)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📚 핵심 개념
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📚 핵심 개념">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 1: 조건문이란? — 프로그램의 갈림길
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 1: 조건문이란? — 프로그램의 갈림길">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚶 일상 비유로 시작합니다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📐 정확한 정의
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨ 첫 번째 조건문을 직접 작성해 봅시다
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-if-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 2: if-else — "아니면 이렇게 해"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 2: if-else — &#34;아니면 이렇게 해&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚶 비유를 이어갑니다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📐 if-else 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨ 코드로 확인합니다
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔢 숫자로도 연습해 봅시다
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-if-elif-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 3: if-elif-else — "여러 갈림길에서 선택하기"
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 3: if-elif-else — &#34;여러 갈림길에서 선택하기&#34;">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🚶 세 갈래 이상의 길
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#if-elif-else" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📐 if-elif-else 구조
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ✨ 학점 판별기를 점진적으로 만들어 봅시다
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        📌 개념 4: 비교 연산자와 논리 연산자 — 조건을 만드는 도구
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="📌 개념 4: 비교 연산자와 논리 연산자 — 조건을 만드는 도구">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔍 비교 연산자 6종
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        🔗 논리 연산자 3종
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+                
+
+
+
+  
+
+
+  <nav class="md-path" aria-label="네비게이션" >
+    <ol class="md-path__list">
+      
+        
+  
+  
+    <li class="md-path__item">
+      <a href=".." class="md-path__link">
+        
+  <span class="md-ellipsis">
+    Home
+  </span>
+
+      </a>
+    </li>
+  
+
+      
+      
+        
+  
+  
+    
+    
+      <li class="md-path__item">
+        <a href="../chapter01_01/" class="md-path__link">
+          
+  <span class="md-ellipsis">
+    Part 1 - Python
+  </span>
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ol>
+  </nav>
+
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">🔀 조건문 — 프로그램에게 판단력을 선물하다<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
+<div class="lesson-banner">
+<p><strong>⏰ 2시간</strong> · if·elif·else · 비교 연산자 · 논리 연산자 · 중첩 조건문 · <strong>난이도</strong> ●●○○○</p>
+<p><strong>학습목표</strong>: if, elif, else 구문의 구조와 동작 원리를 이해하고 작성할 수 있다, 비교·논리 연산자를 활용하여 복합 조건을 구성하고 중첩 조건문으로 다단계 판별 문제를 해결할 수 있다</p>
+<blockquote>
+<p><strong>오늘의 질문</strong>: "여러분이 아침에 눈을 떴을 때, '비가 오면 우산을 챙기고, 안 오면 그냥 나간다'는 판단을 무의식적으로 합니다. 컴퓨터도 이런 판단을 할 수 있을까요?"</p>
+</blockquote>
+</div>
+<hr />
+<h2 id="_2">🎯 이 차시의 핵심 주제<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<div class="cards-grid">
+<div class="card card-orange">
+<h3 id="ifelifelse">🧠 if·elif·else의 세계<a class="headerlink" href="#ifelifelse" title="Permanent link">&para;</a></h3>
+<p>프로그램이 "만약 ~라면" 판단을 내리는 핵심 문법을 배웁니다</p>
+</div>
+<div class="card card-blue">
+<h3 id="_3">🔧 비교·논리 연산자 실습<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>==, !=, &lt;, &gt;, and, or, not을 조합하여 복잡한 조건을 직접 만들어봅니다</p>
+</div>
+<div class="card card-purple">
+<h3 id="_4">🚀 중첩 조건문과 실전 문제<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>조건 안에 조건을 넣어 다단계 판별 로직을 설계하고, 저지 문제에 도전합니다</p>
+</div>
+<div class="card card-red">
+<h3 id="_5">📝 디버깅 &amp; 평가<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>들여쓰기 오류를 직접 잡아보고, 배운 내용을 점검합니다</p>
+</div>
+</div>
+<hr />
+<h2 id="_6">⏱️ 수업 흐름<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<div class="steps">
+<div class="step">
+<h4 id="1-15">1단계: 개념 도입 — "프로그램의 갈림길" (15분)<a class="headerlink" href="#1-15" title="Permanent link">&para;</a></h4>
+<p>일상 속 조건 판단을 코드와 연결합니다. if문의 기본 구조를 처음으로 만나고, "왜 들여쓰기가 중요한지"를 체감합니다.</p>
+</div>
+<div class="step">
+<h4 id="2-if-if-else-if-elif-else-30">2단계: 기초 문법 실습 — if / if-else / if-elif-else (30분)<a class="headerlink" href="#2-if-if-else-if-elif-else-30" title="Permanent link">&para;</a></h4>
+<p>세 가지 조건문 패턴을 하나씩 점진적으로 작성합니다. 각 패턴마다 직접 코드를 치고 결과를 확인하며, 의도적 에러도 경험합니다.</p>
+</div>
+<div class="step">
+<h4 id="3-30">3단계: 심화 — 비교·논리 연산자와 중첩 조건문 (30분)<a class="headerlink" href="#3-30" title="Permanent link">&para;</a></h4>
+<p>비교 연산자 6종과 논리 연산자 3종을 정리한 뒤, 이들을 조합하는 복합 조건과 조건문 안의 조건문(중첩)을 학습합니다.</p>
+</div>
+<div class="step">
+<h4 id="4-25">4단계: 응용 실습 — 학점 판별기 &amp; 윤년 판별기 만들기 (25분)<a class="headerlink" href="#4-25" title="Permanent link">&para;</a></h4>
+<p>배운 문법을 결합하여 실용적인 프로그램을 단계별로 완성합니다. v1 → v2 → v3로 진화시키며 설계 감각을 키웁니다.</p>
+</div>
+<div class="step">
+<h4 id="5-20">5단계: 저지 문제 도전 &amp; 마무리 (20분)<a class="headerlink" href="#5-20" title="Permanent link">&para;</a></h4>
+<p>컴퓨팅 사고력을 자극하는 저지 스타일 문제에 도전하고, 형성 평가와 성찰로 차시를 마무리합니다.</p>
+</div>
+</div>
+<hr />
+<h2 id="_7">📚 핵심 개념<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<hr />
+<h3 id="1">📌 개념 1: 조건문이란? — 프로그램의 갈림길<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<h4 id="_8">🚶 일상 비유로 시작합니다<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h4>
+<p>여러분이 학교에 가는 길을 생각해 보세요.</p>
+<ul>
+<li>"비가 오면 → 우산을 챙긴다"</li>
+<li>"비가 안 오면 → 그냥 나간다"</li>
+</ul>
+<p>이처럼 <strong>어떤 조건이 참이냐 거짓이냐에 따라 다른 행동을 선택</strong>하는 것, 이것이 바로 <strong>조건문</strong>의 핵심입니다.</p>
+<p>지금까지 우리가 작성한 코드는 위에서 아래로 한 줄씩 <strong>순서대로</strong> 실행되었습니다. 하지만 현실의 프로그램은 늘 "판단"이 필요합니다. 로그인할 때 비밀번호가 맞는지, 게임에서 체력이 0 이하인지, 쇼핑몰에서 재고가 있는지… 이런 판단을 가능하게 하는 것이 <strong>조건문</strong>입니다.</p>
+<h4 id="_9">📐 정확한 정의<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h4>
+<blockquote>
+<p><strong>조건문(Conditional Statement)</strong>: 주어진 조건의 <strong>참(True)</strong> 또는 <strong>거짓(False)</strong> 여부에 따라, 실행할 코드 블록을 선택하는 제어 구조입니다.</p>
+</blockquote>
+<p>Python에서 조건문은 <code>if</code> 키워드로 시작합니다. 핵심 구조를 먼저 눈에 익혀 봅시다.</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="k">if</span> <span class="n">조건</span><span class="p">:</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">조건이</span> <span class="n">참일</span> <span class="n">때</span> <span class="n">실행할</span> <span class="n">코드</span>
+</span></code></pre></div>
+<p>여기서 두 가지 규칙이 절대적으로 중요합니다:</p>
+<table>
+<thead>
+<tr>
+<th>규칙</th>
+<th>설명</th>
+<th>틀리면?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>콜론(<code>:</code>)</strong></td>
+<td><code>if 조건:</code> 끝에 반드시 콜론을 붙입니다</td>
+<td><code>SyntaxError</code> 발생</td>
+</tr>
+<tr>
+<td><strong>들여쓰기(Indentation)</strong></td>
+<td>조건이 참일 때 실행할 코드는 <strong>스페이스 4칸</strong> 들여쓰기</td>
+<td><code>IndentationError</code> 발생</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>💡 <strong>들여쓰기는 Python의 문법입니다.</strong> 다른 언어에서는 중괄호(<code>{}</code>)로 코드 블록을 구분하지만, Python은 들여쓰기 자체가 "이 코드는 if에 속한다"는 의미를 가집니다. 예쁘게 쓰는 게 아니라 <strong>반드시</strong> 지켜야 하는 규칙입니다.</p>
+</blockquote>
+<p>아래 흐름도로 조건문의 동작을 시각화해 봅시다:</p>
+<div class="mermaid">flowchart TD
+    A[코드 실행 시작] --&gt; B{조건이 참인가?}
+    B -- Yes --&gt; C[조건이 참일 때&lt;br/&gt;실행할 코드]
+    B -- No --&gt; D[조건문 이후&lt;br/&gt;다음 코드로 이동]
+    C --&gt; D</div>
+<p>화살표를 따라가 보세요. 조건이 <strong>참(Yes)</strong>이면 코드 블록을 실행하고, <strong>거짓(No)</strong>이면 건너뜁니다. 그 뒤에는 어느 쪽이든 <strong>다음 코드로 합류</strong>합니다.</p>
+<h4 id="_10">✨ 첫 번째 조건문을 직접 작성해 봅시다<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># v1: 가장 기본적인 if문 — 비가 오는지 판단하기</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">weather</span> <span class="o">=</span> <span class="s2">&quot;비&quot;</span>  <span class="c1"># &lt;- 여기가 조건에 사용할 변수입니다</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="k">if</span> <span class="n">weather</span> <span class="o">==</span> <span class="s2">&quot;비&quot;</span><span class="p">:</span>  <span class="c1"># &lt;- 여기가 조건문입니다. == 은 &quot;같은가?&quot;를 묻는 비교 연산자</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;우산을 챙기세요! ☂️&quot;</span><span class="p">)</span>  <span class="c1"># &lt;- 조건이 참일 때만 실행됩니다</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;좋은 하루 되세요! 😊&quot;</span><span class="p">)</span>  <span class="c1"># &lt;- 들여쓰기 없음. 조건과 무관하게 항상 실행됩니다</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>우산을 챙기세요! ☂️
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>좋은 하루 되세요! 😊
+</span></code></pre></div></p>
+<p>위 코드의 3번째 줄 <code>if weather == "비":</code>가 바로 <strong>조건문</strong>입니다. <code>weather</code> 변수의 값이 <code>"비"</code>와 같은지 비교하고, 참이므로 4번째 줄이 실행됩니다. 6번째 줄은 들여쓰기가 없으므로 <strong>조건과 상관없이 항상 실행</strong>됩니다.</p>
+<p>이제 <code>weather</code> 값을 바꿔서 실행해 봅시다:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># v1 변형: weather 값을 &quot;맑음&quot;으로 바꿔봅시다</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="n">weather</span> <span class="o">=</span> <span class="s2">&quot;맑음&quot;</span>  <span class="c1"># &lt;- 값을 바꿨습니다</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="k">if</span> <span class="n">weather</span> <span class="o">==</span> <span class="s2">&quot;비&quot;</span><span class="p">:</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;우산을 챙기세요! ☂️&quot;</span><span class="p">)</span>  <span class="c1"># &lt;- 조건이 거짓이므로 이 줄은 건너뜁니다</span>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;좋은 하루 되세요! 😊&quot;</span><span class="p">)</span>  <span class="c1"># &lt;- 이 줄은 항상 실행됩니다</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>좋은 하루 되세요! 😊
+</span></code></pre></div></p>
+<p><code>"맑음" == "비"</code>는 거짓(False)이므로 <code>print("우산을 챙기세요!")</code> 줄은 <strong>완전히 건너뛰었습니다</strong>. 이것이 조건문의 힘입니다!</p>
+<hr />
+<h3 id="2-if-else">📌 개념 2: if-else — "아니면 이렇게 해"<a class="headerlink" href="#2-if-else" title="Permanent link">&para;</a></h3>
+<h4 id="_11">🚶 비유를 이어갑니다<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h4>
+<p>아까의 비유를 다시 볼까요?</p>
+<ul>
+<li>"비가 오면 → 우산을 챙긴다"</li>
+<li><strong>"비가 안 오면 → 그냥 나간다"</strong></li>
+</ul>
+<p><code>if</code>만 쓰면 "비가 안 올 때" 아무 행동도 하지 않습니다. 하지만 대부분의 상황에서는 <strong>"아닐 때도 뭔가를 해야"</strong> 합니다. 이때 <code>else</code>가 등장합니다.</p>
+<h4 id="if-else">📐 if-else 구조<a class="headerlink" href="#if-else" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="k">if</span> <span class="n">조건</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>    <span class="n">조건이</span> <span class="n">참일</span> <span class="n">때</span> <span class="n">실행할</span> <span class="n">코드</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>    <span class="n">조건이</span> <span class="n">거짓일</span> <span class="n">때</span> <span class="n">실행할</span> <span class="n">코드</span>
+</span></code></pre></div>
+<div class="mermaid">flowchart TD
+    A[코드 실행 시작] --&gt; B{조건이 참인가?}
+    B -- Yes --&gt; C[참일 때 실행할 코드]
+    B -- No --&gt; D[거짓일 때 실행할 코드]
+    C --&gt; E[다음 코드로 이동]
+    D --&gt; E</div>
+<p>두 갈래 중 <strong>반드시 하나만</strong> 실행됩니다. 둘 다 실행되거나 둘 다 안 실행되는 경우는 없습니다.</p>
+<h4 id="_12">✨ 코드로 확인합니다<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># v2: if-else로 두 가지 경우를 모두 처리합니다</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="n">weather</span> <span class="o">=</span> <span class="s2">&quot;맑음&quot;</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="k">if</span> <span class="n">weather</span> <span class="o">==</span> <span class="s2">&quot;비&quot;</span><span class="p">:</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;우산을 챙기세요! ☂️&quot;</span><span class="p">)</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="k">else</span><span class="p">:</span>  <span class="c1"># &lt;- &quot;위 조건이 거짓이면&quot; 이라는 뜻입니다</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;날씨가 좋네요! 그냥 나가세요! 🌞&quot;</span><span class="p">)</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a><span class="nb">print</span><span class="p">(</span><span class="s2">&quot;좋은 하루 되세요! 😊&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>날씨가 좋네요! 그냥 나가세요! 🌞
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>좋은 하루 되세요! 😊
+</span></code></pre></div></p>
+<p>위 코드의 6번째 줄 <code>else:</code>가 바로 <strong>"그 외의 모든 경우"</strong>를 담당합니다. <code>else</code> 뒤에는 조건을 쓰지 않습니다. <code>if</code>의 조건이 거짓이면 <strong>자동으로</strong> <code>else</code> 블록이 실행됩니다.</p>
+<h4 id="_13">🔢 숫자로도 연습해 봅시다<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># 숫자의 홀짝을 판별하는 프로그램</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="n">number</span> <span class="o">=</span> <span class="mi">7</span>  <span class="c1"># &lt;- 판별할 숫자를 여기서 바꿔보세요</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="k">if</span> <span class="n">number</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>  <span class="c1"># &lt;- % 는 나머지 연산자. 2로 나눈 나머지가 0이면 짝수</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">은(는) 짝수입니다&quot;</span><span class="p">)</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">number</span><span class="si">}</span><span class="s2">은(는) 홀수입니다&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>7은(는) 홀수입니다
+</span></code></pre></div></p>
+<p>위 코드의 4번째 줄 <code>number % 2 == 0</code>이 바로 <strong>"짝수인지 판별하는 조건"</strong>입니다. <code>%</code>(나머지 연산자)로 2로 나눈 나머지를 구하고, 그것이 0인지 <code>==</code>로 비교합니다.</p>
+<blockquote>
+<p>💡 <strong><code>f"..."</code> 은 f-string이라고 합니다.</strong> 문자열 안에서 <code>{변수이름}</code>처럼 중괄호로 변수 값을 넣을 수 있는 편리한 기능입니다. 이전 차시에서 배운 내용이 여기서 활용되고 있어요!</p>
+</blockquote>
+<hr />
+<h3 id="3-if-elif-else">📌 개념 3: if-elif-else — "여러 갈림길에서 선택하기"<a class="headerlink" href="#3-if-elif-else" title="Permanent link">&para;</a></h3>
+<h4 id="_14">🚶 세 갈래 이상의 길<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h4>
+<p>실제로는 두 가지 경우만 있는 게 아닙니다:</p>
+<ul>
+<li>점수가 90점 이상이면 → "A"</li>
+<li>점수가 80점 이상이면 → "B"</li>
+<li>점수가 70점 이상이면 → "C"</li>
+<li>그 외 → "F"</li>
+</ul>
+<p>이처럼 <strong>3개 이상의 경우</strong>를 구분해야 할 때, <code>elif</code>(else if의 줄임말)를 사용합니다.</p>
+<h4 id="if-elif-else">📐 if-elif-else 구조<a class="headerlink" href="#if-elif-else" title="Permanent link">&para;</a></h4>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">if</span> <span class="n">조건1</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>    <span class="n">조건1이</span> <span class="n">참일</span> <span class="n">때</span> <span class="n">실행</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="k">elif</span> <span class="n">조건2</span><span class="p">:</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>    <span class="n">조건1은</span> <span class="n">거짓이고</span> <span class="n">조건2가</span> <span class="n">참일</span> <span class="n">때</span> <span class="n">실행</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="k">elif</span> <span class="n">조건3</span><span class="p">:</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>    <span class="n">조건1</span><span class="p">,</span><span class="mi">2</span><span class="n">는</span> <span class="n">거짓이고</span> <span class="n">조건3이</span> <span class="n">참일</span> <span class="n">때</span> <span class="n">실행</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>    <span class="n">위</span> <span class="n">조건이</span> <span class="n">모두</span> <span class="n">거짓일</span> <span class="n">때</span> <span class="n">실행</span>
+</span></code></pre></div>
+<p>핵심 규칙을 정리합니다:</p>
+<table>
+<thead>
+<tr>
+<th>키워드</th>
+<th>개수 제한</th>
+<th>조건 작성</th>
+<th>의미</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if</code></td>
+<td><strong>반드시 1개</strong></td>
+<td>조건 필수</td>
+<td>"만약 ~라면"</td>
+</tr>
+<tr>
+<td><code>elif</code></td>
+<td><strong>0개 이상 여러 개 가능</strong></td>
+<td>조건 필수</td>
+<td>"그게 아니고 만약 ~라면"</td>
+</tr>
+<tr>
+<td><code>else</code></td>
+<td><strong>0개 또는 1개</strong></td>
+<td>조건 없음</td>
+<td>"위의 모든 조건이 아니라면"</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>중요!</strong> <code>elif</code>와 <code>else</code>는 위의 조건이 <strong>모두 거짓일 때만</strong> 검사합니다. 위에서 이미 참인 조건을 만나면, 아래의 <code>elif</code>/<code>else</code>는 <strong>아예 검사하지 않고 건너뜁니다</strong>.</p>
+</blockquote>
+<div class="mermaid">flowchart TD
+    A[시작] --&gt; B{조건1 참?}
+    B -- Yes --&gt; C[블록1 실행]
+    B -- No --&gt; D{조건2 참?}
+    D -- Yes --&gt; E[블록2 실행]
+    D -- No --&gt; F{조건3 참?}
+    F -- Yes --&gt; G[블록3 실행]
+    F -- No --&gt; H[else 블록 실행]
+    C --&gt; I[다음 코드]
+    E --&gt; I
+    G --&gt; I
+    H --&gt; I</div>
+<h4 id="_15">✨ 학점 판별기를 점진적으로 만들어 봅시다<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h4>
+<p><strong>v1: 가장 기본 — if-else로 합격/불합격만 판별</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="c1"># v1: 60점 기준으로 합격/불합격만 판별합니다</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">score</span> <span class="o">=</span> <span class="mi">85</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>  <span class="c1"># &lt;- &gt;= 는 &quot;이상&quot;을 의미하는 비교 연산자</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;합격입니다! 🎉&quot;</span><span class="p">)</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;불합격입니다... 😢&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>합격입니다! 🎉
+</span></code></pre></div></p>
+<p><strong>v2: elif를 추가하여 A/B/C/F 학점을 판별합니다</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="c1"># v2: elif로 4단계 학점 판별</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="n">score</span> <span class="o">=</span> <span class="mi">85</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">:</span>  <span class="c1"># &lt;- 90점 이상이면 A</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;A학점입니다! 🏆&quot;</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">:</span>  <span class="c1"># &lt;- 90 미만이고 80 이상이면 B</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;B학점입니다! 👍&quot;</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">70</span><span class="p">:</span>  <span class="c1"># &lt;- 80 미만이고 70 이상이면 C</span>
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;C학점입니다! 📚&quot;</span><span class="p">)</span>
+</span><span id="__span-13-10"><a id="__codelineno-13-10" name="__codelineno-13-10" href="#__codelineno-13-10"></a><span class="k">else</span><span class="p">:</span>  <span class="c1"># &lt;- 70 미만이면 F</span>
+</span><span id="__span-13-11"><a id="__codelineno-13-11" name="__codelineno-13-11" href="#__codelineno-13-11"></a>    <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;F학점입니다... 💪 다음에 더 잘해요!&quot;</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>B학점입니다! 👍
+</span></code></pre></div></p>
+<p>위 코드에서 <code>score</code>는 85입니다. 4번째 줄 <code>score &gt;= 90</code>은 거짓(85 &lt; 90)이므로 건너뜁니다. 6번째 줄 <code>score &gt;= 80</code>은 참(85 ≥ 80)이므로 7번째 줄이 실행됩니다. <strong>8번째 줄 이후의 elif/else는 아예 검사하지 않습니다.</strong></p>
+<blockquote>
+<p>🤔 <strong>생각해보기</strong>: 만약 조건의 순서를 바꿔서 <code>score &gt;= 70</code>을 먼저 검사하면 어떻게 될까요? 85점인데 "C학점"이라고 나올 수 있습니다! <strong>조건의 순서가 매우 중요</strong>합니다.</p>
+</blockquote>
+<p><strong>v3: 사용자 입력을 받아서 더 실용적으로 만듭니다</strong></p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="c1"># v3: 사용자로부터 점수를 입력받는 학점 판별기</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="n">score</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="nb">input</span><span class="p">(</span><span class="s2">&quot;점수를 입력하세요: &quot;</span><span class="p">))</span>  <span class="c1"># &lt;- input()은 문자열을 반환하므로 int()로 감싸서 정수로 변환</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="k">if</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">90</span><span class="p">:</span>
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;A&quot;</span>
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">80</span><span class="p">:</span>
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;B&quot;</span>
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">70</span><span class="p">:</span>
+</span><span id="__span-15-9"><a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a>    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;C&quot;</span>
+</span><span id="__span-15-10"><a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="k">elif</span> <span class="n">score</span> <span class="o">&gt;=</span> <span class="mi">60</span><span class="p">:</span>
+</span><span id="__span-15-11"><a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a>    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;D&quot;</span>
+</span><span id="__span-15-12"><a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="k">else</span><span class="p">:</span>
+</span><span id="__span-15-13"><a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a>    <span class="n">grade</span> <span class="o">=</span> <span class="s2">&quot;F&quot;</span>
+</span><span id="__span-15-14"><a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a>
+</span><span id="__span-15-15"><a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;당신의 학점은 </span><span class="si">{</span><span class="n">grade</span><span class="si">}</span><span class="s2">입니다.&quot;</span><span class="p">)</span>  <span class="c1"># &lt;- 어떤 경우든 여기서 결과를 출력</span>
+</span></code></pre></div>
+<p><strong>실행 결과 (75를 입력했을 때):</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>점수를 입력하세요: 75
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a>당신의 학점은 C입니다.
+</span></code></pre></div></p>
+<p>v2에서 v3로의 변화를 주목하세요. <code>print</code>를 각 블록 안에 쓰는 대신, <strong>변수 <code>grade</code>에 값을 저장</strong>해두고 마지막에 한 번만 출력합니다. 이 방식이 코드를 더 깔끔하게 만듭니다.</p>
+<hr />
+<h3 id="4">📌 개념 4: 비교 연산자와 논리 연산자 — 조건을 만드는 도구<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<p>조건문의 <code>if</code> 뒤에 오는 <strong>조건(condition)</strong>은 결국 <strong>True 또는 False</strong>로 평가되는 표현식입니다. 이 표현식을 만드는 도구가 바로 <strong>비교 연산자</strong>와 <strong>논리 연산자</strong>입니다.</p>
+<h4 id="6">🔍 비교 연산자 6종<a class="headerlink" href="#6" title="Permanent link">&para;</a></h4>
+<p>"두 값을 비교"하여 True 또는 False를 반환합니다.</p>
+<table>
+<thead>
+<tr>
+<th>연산자</th>
+<th>의미</th>
+<th>예시</th>
+<th>결과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>==</code></td>
+<td>같다</td>
+<td><code>5 == 5</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>!=</code></td>
+<td>같지 않다</td>
+<td><code>5 != 3</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>크다 (초과)</td>
+<td><code>5 &gt; 3</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&lt;</code></td>
+<td>작다 (미만)</td>
+<td><code>5 &lt; 3</code></td>
+<td><code>False</code></td>
+</tr>
+<tr>
+<td><code>&gt;=</code></td>
+<td>크거나 같다 (이상)</td>
+<td><code>5 &gt;= 5</code></td>
+<td><code>True</code></td>
+</tr>
+<tr>
+<td><code>&lt;=</code></td>
+<td>작거나 같다 (이하)</td>
+<td><code>5 &lt;= 3</code></td>
+<td><code>False</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ <strong>초보자가 가장 많이 실수하는 것</strong>: <code>=</code>와 <code>==</code>의 차이!
+- <code>=</code> : <strong>대입 연산자</strong> — 값을 변수에 저장합니다 (<code>x = 5</code>)
+- <code>==</code> : <strong>비교 연산자</strong> — 두 값이 같은지 비교합니다 (<code>x == 5</code>)</p>
+</blockquote>
+<p>직접 확인해 봅시다:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="c1"># 비교 연산자 실험실 — 각 결과를 예측해보고, 실행해서 확인하세요!</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="n">a</span> <span class="o">=</span> <span class="mi">10</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="n">b</span> <span class="o">=</span> <span class="mi">20</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="n">b</span><span class="p">)</span>   <span class="c1"># 10과 20이 같은가? </span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">!=</span> <span class="n">b</span><span class="p">)</span>   <span class="c1"># 10과 20이 다른가?</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">&gt;</span> <span class="n">b</span><span class="p">)</span>    <span class="c1"># 10이 20보다 큰가?</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">)</span>    <span class="c1"># 10이 20보다 작은가?</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">&gt;=</span> <span class="mi">10</span><span class="p">)</span>  <span class="c1"># 10이 10 이상인가?</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;=</span> <span class="mi">5</span><span class="p">)</span>   <span class="c1"># 10이 5 이하인가?</span>
+</span></code></pre></div>
+<p><strong>실행 결과:</strong>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>False
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a>True
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a>False
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a>True
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>True
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a>False
+</span></code></pre></div></p>
+<h4 id="3">🔗 논리 연산자 3종<a class="headerlink" href="#3" title="Permanent link">&para;</a></h4>
+<p>비교 연산자 하나로는 복잡한 조건을 표현하기 어렵습니다. "나이가 13 이상이<strong>고</strong> 19 이하인가?"처럼 <strong>여러 조건을 결합</strong>할 때 논리 연산자를 사용합니다.</p>
+<table>
+<thead>
+<tr>
+<th>연산자</th>
+<th>의미</th>
+<th>설명</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>and</code></td>
+<td>그리고</td>
+<td>양쪽 <strong>모두 참</strong>이어야 True</td>
+<td><code>True and False</code> → <code>False</code></td>
+</tr>
+<tr>
+<td><code>or</code></td>
+<td>또는</td>
+<td>양쪽 중 <strong>하나라도 참</strong>이면 True</td>
+<td><code>True or False</code> → <code>True</code></td>
+</tr>
+<tr>
+<td><code>not</code></td>
+<td>아니다</td>
+<td>True와 False를 <strong>뒤집음</strong></td>
+<td><code>not True</code> → <code>False</code></td>
+</tr>
+</tbody>
+</table>
+<p>일상 비유로 이해해 봅시다:</p>
+<ul>
+<li><strong><code>and</code></strong>: "밥<strong>도</strong> 먹고 숙제<strong>도</strong> 했으면 게임해도 돼" → 둘 다 해야 게임 가능</li>
+<li><strong><code>or</code></strong>: "비가 오</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="하단/푸터" >
+        
+          
+          <a href="../chapter01_02/" class="md-footer__link md-footer__link--prev" aria-label="이전: 입력과 출력">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                이전
+              </span>
+              <div class="md-ellipsis">
+                입력과 출력
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../chapter01_04/" class="md-footer__link md-footer__link--next" aria-label="다음: 반복문">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                다음
+              </span>
+              <div class="md-ellipsis">
+                반복문
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2026 Kim Dongwoo | <a href='https://eduflow-greatsong.fly.dev/'>EduFlow</a>로 제작
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.sections", "navigation.top", "navigation.indexes", "navigation.instant", "navigation.path", "navigation.footer", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.code.annotate", "content.tabs.link", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mermaid@10/dist/mermaid.min.js"></script>
+      
+        <script src="../javascripts/title-link.js"></script>
+      
+        <script src="../javascripts/mermaid-config.js"></script>
+      
+        <script src="../javascripts/scroll-progress.js"></script>
+      
+        <script src="../javascripts/eduflow-nav.js"></script>
+      
+        <script src="../javascripts/lightbox.js"></script>
+      
+    
+  </body>
+</html>
